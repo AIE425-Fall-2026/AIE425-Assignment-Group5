@@ -1,0 +1,7 @@
+Stage,WallClockSeconds,OutputRows,OutputDataFrameBytes,Notes
+User-based: build user histories,1.204811299976427,6040,,Training user histories
+User-based: target-neighbor similarities,4.0204933999921195,181170,8696292.0,30 target users against eligible training users
+User-based: test prediction/evaluation,1.5981114999740385,1216,,"Mean-Centered Cosine, beta=40, k=40"
+Item-based: build sparse matrices,0.44272900000214577,3706,,Sparse user-item rating and centered matrices
+Item-based: adjusted-cosine similarities,2.0874666000017896,74100,2371332.0,20 target items against 3706 candidate items
+Item-based: test prediction/evaluation,0.03134599997429177,39,,"Adjusted cosine, beta=40, top-10 similar items"

@@ -1,0 +1,3 @@
+Method,Beta,K,EligibleTestRequests,SuccessfulPredictions,CoveragePercent,EvaluationScope
+User-Based Mean-Centered Cosine,40,40,1216,1216,100.0,All eligible test ratings for 30 target users
+Item-Based Adjusted Cosine,40,10,39,33,84.61538461538461,Test ratings for the 20 selected items among the 30 target users

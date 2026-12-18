@@ -1,0 +1,5 @@
+Beta,PercentPairsWithOverlapAtLeastBeta,MeanNeighboursPerTarget,MinNeighboursForAnyTarget,MaxNeighboursForAnyTarget,TargetsWithFewerThanTopKNeighbours,ThoseTargetsInLowActivityTier
+5,56.53253849975162,3414.0,1532,5680,0,0
+10,33.24722636198046,2007.8,251,4566,0,0
+20,14.76127394160181,891.4333333333333,0,3037,4,4
+40,4.079041783959816,246.33333333333334,0,1603,12,10

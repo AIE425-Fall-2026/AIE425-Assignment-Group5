@@ -1,0 +1,40 @@
+SECTION 2 PART 2 - DISCUSSION AND INTERPRETATION
+
+Method and mathematical definition
+Item-item adjusted cosine uses each user's training-set mean. For item i and item j, only users who rated both items contribute:
+
+AdjustedCosine(i,j) = sum_u [(r_ui - mean_u)(r_uj - mean_u)] / sqrt(sum_u (r_ui - mean_u)^2 * sum_u (r_uj - mean_u)^2),
+
+where all sums are over common raters of the item pair. A pair with no common raters or a zero denominator is undefined (NaN), not zero. Significance weighting is DS(i,j) = AdjustedCosine(i,j) * min(n_ij / beta, 1), where n_ij is the common-rater count. Only defined positive similarities are retained in the top-10 item neighborhood. For a target user, prediction is the user's training mean plus the weighted average of the user's rating deviations on neighboring items; the prediction is clipped to [1,5]. The top-10 is a maximum, not a guarantee that ten eligible neighbors exist.
+
+Target-item selection and evaluation scope
+The experiment selected 10 popular items by training-rating count and 10 infrequent items from non-popular items with at least five training ratings and at least one validation interaction among the 30 designated target users. Test observations were not used to select the items. The saved selected_20_target_items.csv records test counts only after selection. These 20 items have 39 test requests among the 30 target users: 37 popular-item requests and only 2 infrequent-item requests. Thus 39, not 51, is the current reproducible test-request count. The older 51-request discussion values were stale and did not match the current selected-item file and shared test split.
+
+Validation-based beta selection
+The validation set contains 34 requests for the selected 20 items among the target users. Beta=5 predicts 16/34 (47.06%; MAE=0.5989); beta=10 predicts 23/34 (67.65%; MAE=0.5696); beta=20 predicts 28/34 (82.35%; MAE=0.6356); beta=40 predicts 33/34 (97.06%; MAE=0.7249). The selection rule prioritizes coverage, then MAE and RMSE, so beta=40 is selected. This deliberately avoids selecting a low MAE based on a much smaller successful-prediction subset.
+
+Test results on the common requested set
+At beta=40, item-based CF predicts 33 of the 39 requested test pairs (84.62% coverage), with MAE=0.60151 and RMSE=0.84330 on its 33 successful predictions. The best user-based configuration selected by validation (mean-centered cosine, beta=40, k=40) predicts all 39 requests (100% coverage), with MAE=0.68776 and RMSE=0.89765 on its 39 successful predictions. Both methods were asked to predict the same 39 user-item pairs; the error metrics are computed only where each method actually produced a prediction, as required. Therefore, the two MAE/RMSE values above are not computed on identical successful-prediction subsets.
+
+To isolate accuracy on identical successful predictions, user_vs_item_common_successful_metrics.csv compares the 33 pairs predicted by both methods. On those 33 pairs, user-based CF has MAE=0.62267 and RMSE=0.84152; item-based CF has MAE=0.60151 and RMSE=0.84330. Item-based MAE is lower by about 0.0212, while user-based RMSE is lower by about 0.0018. These differences are small, and the comparison excludes the six requests for which item-based CF did not predict. Coverage on all 39 requested pairs must therefore remain part of the decision.
+
+Full-scope coverage is a separate comparison
+The user-based method's overall target-user test scope contains 1,216 requests and it predicts all 1,216. The item-based method is evaluated only on the selected 20 items, which yield 39 requests and 33 predictions. These denominators are intentionally different because the item-based experiment restricts the target item set. The overall_coverage_comparison.csv file records both scopes; its coverage values must not be treated as if they came from identical request sets.
+
+Popularity subgroup limitation
+Among the 37 popular-item requests, item-based CF predicts 31 (83.78% coverage; MAE=0.61595; RMSE=0.86382). The infrequent group has only two test requests and predicts both (100% coverage; MAE=0.37768; RMSE=0.41010). Two observations are far too few to support a broad claim that infrequent items are easier to predict. The result is descriptive only and should be interpreted as a sample-size limitation, not as evidence of a general popularity effect.
+
+Prediction disagreement
+largest_user_item_prediction_differences.csv and prediction_difference_case_evidence.csv contain examples on identical user-item requests. User-based CF aggregates deviations from similar users who rated the target item; item-based CF aggregates the target user's deviations on similar items. They therefore rely on different evidence (user overlap versus item co-rater overlap), and differences can be amplified when the target user has rated only a small number of positively similar neighboring items.
+
+Q2.9 - Why is user-mean centering appropriate for adjusted cosine?
+It removes each user's general tendency to rate high or low. Item similarity then reflects whether users rate both items above or below their own average, rather than simply reflecting differences in personal rating scales.
+
+Q2.10 - Can two items have positive adjusted cosine despite different average ratings?
+Yes. Adjusted cosine compares within-user deviations, not the global item means. Two items can have different average ratings but still receive similar above/below-user-average patterns from users who rated both.
+
+Q2.11 - Why can item-based CF be stable but inaccurate for particular users?
+Item-item relationships can be precomputed and reused across users, which can make neighborhoods stable. However, a particular user may not have rated enough related items, may have preferences unlike the common-rater population, or may have only a few usable neighbors. Stable item similarities therefore do not guarantee a reliable prediction for every user-item request.
+
+Q2.12 - Does lower MAE with lower coverage automatically make item-based CF better?
+No. MAE and RMSE are computed only on successful predictions, while coverage measures how many requested pairs receive predictions. Here, item-based CF predicts 33/39 requests and user-based CF predicts 39/39. On the 33-pair intersection, item-based MAE is slightly lower but user-based RMSE is slightly lower. The method choice must consider error, coverage, sample size, and computational cost together.

@@ -1,0 +1,2 @@
+UserID,MovieID,ActualRating,Mean-Centered Cosine,Pearson,Raw Cosine,PredictionSpread,TargetUserID
+1496.0,1975.0,2.0,1.0,1.0,1.0,0.0,1496.0

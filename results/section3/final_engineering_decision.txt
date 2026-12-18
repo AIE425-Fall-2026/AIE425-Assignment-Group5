@@ -1,0 +1,20 @@
+AIE425 Section 3, Part 4 — Final Engineering Decision
+
+Recommended configuration: strict clustering-based user CF with K=15, mean-centered cosine similarity, significance threshold β=40, and neighborhood size k=40.
+
+The selection is based on the observed balance between recommendation quality and computational cost, not on the lowest isolated error or lowest isolated cost. On the complete 30-target-user test scope (1,216 requests), global user-based CF achieved MAE 0.6977, RMSE 0.9054, and 100.00% coverage. Strict clustering at K=15 achieved MAE 0.7306, RMSE 0.9412, and 98.44% coverage. The MAE increase relative to global CF is 4.72% and coverage decreases by 1.56 percentage points.
+
+In exchange, the all-user theoretical similarity comparison count falls from 18,237,780 to 1,345,039, a 92.62% reduction. For the 30 evaluated target users, actual target-neighbor comparisons fall from 181,170 to 15,056. The measured similarity-plus-prediction stage falls from 4.7355s to 1.1806s (75.07% lower), and estimated dense similarity storage falls from 278.33 MiB to 20.57 MiB (92.61% lower).
+
+The matched 39-pair comparison provides an additional check on the same user-item requests. Strict clustering produces MAE 0.6630, RMSE 0.8092, and 100.00% coverage, compared with global user-based CF MAE 0.6878 and RMSE 0.8976. Item-based CF has the lowest MAE on this matched subset (0.6015), but predicts only 33 of 39 requests (84.62% coverage); therefore, its lower MAE alone is not sufficient to make it the preferred configuration. Its infrequent-item test subset contains only two target-user observations, so that subgroup result is descriptive rather than a strong general conclusion.
+
+Boundary relaxation raises full-scope coverage from 98.44% to 98.93% and changes MAE from 0.7306 to 0.7294. However, finding external candidates relies on the global top-10 shortlist, which itself requires the global similarity stage. Its online cached retrieval is fast, but its end-to-end preprocessing requirement removes most of the computational advantage over global CF. It is therefore not selected as the primary configuration.
+
+Why the cheapest option is not automatically the most appropriate:
+1. Coverage matters: a method with lower MAE on its predicted subset can still fail to return predictions for many requested ratings. Item-based CF misses 6 of the 39 matched requests.
+2. Prediction quality matters beyond MAE: item-based CF has lower MAE but higher RMSE than strict clustering on the matched scope, indicating larger errors remain.
+3. End-to-end cost matters: boundary relaxation has a small online cost only because the global top-10 neighbor cache has already been computed. The offline global similarity cost must not be ignored.
+
+Dataset-specific conclusion: for this MovieLens 1M split, this particular 30-user low/medium/high activity target sample, the three training-derived clustering features, and β=40/k=40, strict K=15 gives the best measured efficiency-quality trade-off. The conclusion should not be generalized automatically to other datasets, user cohorts, feature sets, or split seeds. A larger target sample and additional preference-oriented features may change neighbor preservation and the selected K.
+
+Engineering caveat: global CF remains preferable when maximum coverage and the lowest full-target error are mandatory. Strict cluster CF is recommended when the measured computational savings justify the modest loss in full-scope prediction performance.

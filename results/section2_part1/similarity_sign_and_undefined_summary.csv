@@ -1,0 +1,4 @@
+Method,UndefinedPairs,NegativePairs,PositivePairs,ZeroPairs
+Raw Cosine,12370,0,168800,0
+Mean-Centered Cosine,12756,55234,112903,277
+Pearson,49043,42466,84029,5632

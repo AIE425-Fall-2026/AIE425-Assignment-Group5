@@ -1,0 +1,4 @@
+Measure,Value,PValue
+Pearson r (count vs average),-0.23533966920567398,8.575328352801478e-77
+Spearman rho (count vs average),-0.2096689508369107,5.548305798153753e-61
+Pearson r (log(1+count) vs average),-0.21243105369254217,1.3760085800745984e-62

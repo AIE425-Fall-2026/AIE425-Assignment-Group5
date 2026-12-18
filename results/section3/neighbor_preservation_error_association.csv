@@ -1,0 +1,2 @@
+Correlation,SpearmanRho,PValue,Users
+Spearman NP@10 versus strict-cluster per-user MAE,-0.07817590222607598,0.6813496229321768,30

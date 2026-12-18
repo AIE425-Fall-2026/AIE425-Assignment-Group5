@@ -1,0 +1,2 @@
+K,Users,SmallestCluster,LargestCluster,MeanClusterSize,ClusterSizeCV,ActualCcluster,BalancedCcluster,ExtraComparisonsFromImbalance
+15,6040,171,606,402.6666666666667,0.3294731105731749,1345039,1213035,132004

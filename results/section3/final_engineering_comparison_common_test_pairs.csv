@@ -1,0 +1,5 @@
+Method,Requested,Predicted,MAE,RMSE,CoveragePercent,CommonEvaluationScope
+Global user-based CF,39,39,0.6877601986690262,0.8976494170714526,100.0,The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+Global item-based CF,39,33,0.6015094950187645,0.8432994582786457,84.61538461538461,The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+Strict clustering-based user CF (K=15),39,39,0.6630156008653816,0.8092408541408519,100.0,The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+Boundary-relaxed clustering-based user CF (K=15),39,39,0.6826572307988438,0.8333837671543415,100.0,The same matched test user-item pairs: 30 target users and the selected Section 2 target items

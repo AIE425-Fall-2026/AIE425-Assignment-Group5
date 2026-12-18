@@ -1,0 +1,13 @@
+Measure,Value
+DefinedCosinePairs,168800.0
+HighCosineCutoff_Top25Percent,0.9899176719697642
+HighJaccardCutoff_Top25Percent,0.059602649006622516
+PairsHighCosine,42203.0
+PairsHighJaccard,42207.0
+PairsHighOnBoth,1489.0
+ShareOfHighCosinePairsAlsoHighJaccard,0.03528185200104258
+ShareOfAllPairsHighJaccard,0.2500414691943128
+MaxJaccard,0.2894736842105263
+SpearmanCosineVsJaccard,-0.36639765785366174
+SpearmanCosineVsCoRated,-0.5211367899129793
+SpearmanJaccardVsCoRated,0.815373400073698

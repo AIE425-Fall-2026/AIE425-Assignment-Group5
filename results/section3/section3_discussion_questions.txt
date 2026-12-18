@@ -1,0 +1,37 @@
+AIE425 Section 3 — Analytical Questions (Q3.1–Q3.12)
+
+Q3.1 Does the clustering configuration with the highest silhouette score necessarily produce the most accurate recommendations?
+No. The highest sampled silhouette score occurs at K=20 (0.2401), while the elbow method selects K=15. The strict-cluster recommender at selected K has MAE=0.7306 and RMSE=0.9412, compared with global CF MAE=0.6977 and RMSE=0.9054. Silhouette measures geometric separation of the three engineered user features, not rating-prediction error.
+
+Q3.2 Can users belonging to the same cluster have negative Pearson correlation?
+Yes. The clusters are formed from mean rating, log(1 + rating count), and rating standard deviation; Pearson correlation measures agreement on co-rated item deviations. Similar feature summaries therefore do not prevent different item-level preferences. Among 11,875 within-cluster pairs with defined Pearson values, 3,751 (31.59%) are negative. The examples are listed in same_cluster_negative_pearson_examples.csv.
+
+Q3.3 Why might clustering users according to their average ratings fail to group users with genuinely similar preferences?
+Average rating, activity, and rating spread summarize rating behavior but do not encode which movies a user likes or dislikes. Two users can have similar means and activity levels while rating different items in opposite ways. The low global top-10 preservation measured below illustrates that these features are not a direct substitute for preference similarity.
+
+Q3.4 Is a compact, well-separated cluster necessarily a suitable neighborhood for collaborative filtering?
+No. Suitability depends on preserving users who provide useful co-rating evidence for predictions. At K=15, mean NP@10 is 0.0533; strict-cluster coverage is 98.44% and MAE is 0.7306. Geometric compactness alone does not guarantee neighbor preservation or recommendation quality.
+
+Q3.5 Can two users assigned to different clusters be more similar than two users assigned to the same cluster?
+Yes. The global top-10 lists include highly ranked neighbors outside the target user's cluster. Each target's global top-10 membership and cluster assignments are documented in global_top10_neighbors_with_cluster_membership.csv; the five lowest-preservation users have zero of their global top-10 neighbors inside their assigned cluster.
+
+Q3.6 If clustering removes 80% of candidate neighbors but preserves only 40% of the original top-10 neighbors, is this necessarily a good trade-off?
+No. Candidate reduction is useful only when the remaining users retain enough predictive evidence. The selected-K target search reduces the number of target-neighbor similarity comparisons by 91.69%, while mean NP@10 is only 0.0533. In the measured full target-user test set, strict clustering changes MAE from 0.6977 to 0.7306 and coverage from 100.00% to 98.44%. These results show why the accuracy and coverage effect must be checked, not inferred from comparison reduction alone.
+
+Q3.7 Does restoring the excluded neighbors always improve prediction accuracy?
+No. Among the 1197 test pairs predicted by both strategies, boundary relaxation improves 414, worsens 392, and leaves 391 absolute errors unchanged; it also yields 6 boundary-only and 0 strict-only predictions. Across all 1216 target-user test requests, it changes MAE from 0.7306 to 0.7294, RMSE from 0.9412 to 0.9361, and coverage from 98.44% to 98.93%. Example improved and worsened pairs are saved in boundary_relaxation_improved_cases.csv and boundary_relaxation_worsened_cases.csv.
+
+Q3.8 How does the number of clusters affect the probability of excluding useful neighbors?
+As K increases, clusters generally become smaller, so fewer candidate users remain in the target's cluster and fewer global neighbors can be retained. In this experiment, target-neighbor comparisons decrease from 39,144 at K=5 to 4,579 at K=50; the average NP@10 by K is listed in neighbor_preservation_by_k.csv. Cluster imbalance means the decline is not perfectly uniform across users.
+
+Q3.9 Why might a 90% reduction in similarity comparisons produce a much smaller reduction in total execution time?
+Similarity comparisons are only one part of the pipeline. Feature extraction, standardization, K-means fitting, candidate indexing, memory access, and prediction still consume time. Here, selected-K target similarity comparisons fall by 91.69%, while measured global and strict query-stage totals are 4.7355s and 1.1806s respectively; the runtime reduction is 75.07%, not identical to the comparison-count reduction.
+
+Q3.10 Can increasing the number of clusters reduce computational cost while increasing prediction error?
+Yes. From K=5 to K=50, measured target similarity comparisons fall from 39,144 to 4,579, while strict-cluster MAE changes from 0.7120 to 0.7707, RMSE from 0.9133 to 0.9941, and coverage from 99.84% to 94.16%. This is the granularity trade-off observed in the experiment.
+
+Q3.11 Why can two clustering configurations with the same number of clusters require substantially different numbers of similarity comparisons?
+The comparison count is sum(m_c(m_c-1)/2), so it depends on the full cluster-size distribution, not only K. For selected K=15, the smallest cluster has 171 users and the largest has 606; the observed cluster distribution requires 1,345,039 within-cluster pair comparisons versus 1,213,035 for perfectly balanced clusters of the same K.
+
+Q3.12 Under what conditions might clustering introduce more overhead than the computational savings it provides?
+Clustering may not pay off when the user population is small, clusters are highly imbalanced, the model is frequently retrained, K-means preprocessing is repeated often, or boundary relaxation requires global neighbor computation. The boundary strategy in this implementation reuses the Section 2 global top-10 cache; creating that cache still requires 181,170 comparisons across the 30 target users. Its incremental cached lookup is small, but its end-to-end cost includes the global similarity preprocessing.

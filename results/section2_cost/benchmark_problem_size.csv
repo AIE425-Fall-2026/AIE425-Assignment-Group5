@@ -1,0 +1,9 @@
+Quantity,Value
+Training ratings,640134
+Validation ratings,160033
+Test ratings,200042
+Target users,30
+Training users,6040
+Training items,3706
+User-based target-neighbor comparisons,181170
+Item-based target-item candidate comparisons,74100

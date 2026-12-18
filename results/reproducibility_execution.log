@@ -1,0 +1,520 @@
+
+[1/12] Running utils/prepare_dataset.py
+Dataset loaded successfully.
+Duplicate records found: 0
+Valid ratings: 1000209
+Using saved target users from target_users.csv (validated against the assignment rules).
+
+All files were saved successfully.
+
+DATA SPLIT SUMMARY
+========================================
+Training ratings: 640134
+Validation ratings: 160033
+Test ratings: 200042
+
+Target user distribution:
+ActivityTier
+Low       10
+Medium    10
+High      10
+Name: count, dtype: int64
+
+Target user details:
+ UserID ActivityTier  TrainCount  TestCount
+   3514          Low          48       11.0
+    351          Low          59       23.0
+    943          Low          54       18.0
+   1002          Low          34       17.0
+   2285          Low          32       13.0
+   3991          Low          27       14.0
+    794          Low          28       12.0
+   3173          Low          53       27.0
+   3861          Low          21       12.0
+   1446          Low          60       25.0
+   2468       Medium          97       14.0
+    945       Medium         111       28.0
+   4661       Medium         127       41.0
+   1543       Medium         114       38.0
+   5709       Medium          76       32.0
+    270       Medium          82       19.0
+   5485       Medium          75       23.0
+   2144       Medium          68       21.0
+   6006       Medium          72       26.0
+   4826       Medium         100       39.0
+   4072         High         160       56.0
+    293         High         205       54.0
+   1425         High         521      163.0
+   5103         High         194       64.0
+   5340         High         141       33.0
+   5556         High         176       63.0
+   5222         High         200       65.0
+   1496         High         385      105.0
+   1096         High         164       62.0
+   4001         High         261       98.0
+
+Every test user is represented in training.
+Every test movie is represented in training.
+All target users meet the required rating counts.
+
+Random seed: 425
+Test ratio: 0.2
+Validation ratio: 0.2
+
+[2/12] Running section1_statistical_analysis/part1_rating_analysis.py
+
+SECTION 1 - PART 1
+=======================================================
+
+DATASET SUMMARY
+Number of users: 6040
+Number of items: 3706
+Observed ratings: 640134
+Possible ratings: 22384240
+
+MATRIX STATISTICS
+Density: 2.86%
+Sparsity: 97.14%
+
+GLOBAL RATING DISTRIBUTION
+ Rating  Count  Percentage
+      1  35982    5.621011
+      2  69077   10.791022
+      3 167145   26.110939
+      4 223346   34.890507
+      5 144584   22.586521
+
+Distribution shape: Other distribution (highest frequency at rating 4)
+
+USER STATISTICS
+Average ratings per user: 105.98
+Average user rating: 3.7
+
+ITEM STATISTICS
+Average ratings per item: 172.73
+Average item rating: 3.24
+
+TOP 10% MOST FREQUENTLY RATED ITEMS
+Number of selected items: 371
+Share of all ratings: 44.44 %
+ MovieID  RatingCount  AverageRating
+    2858         2212       4.325949
+     260         1895       4.454354
+    1196         1867       4.301018
+    1210         1832       4.040393
+     480         1763       3.747022
+    2028         1723       4.325595
+     589         1697       4.062463
+     593         1687       4.343806
+    1198         1666       4.484994
+    1270         1658       3.980097
+
+USER RATER CATEGORIES
+RaterCategory  NumberOfUsers  AverageActivity  AverageRating  UserPercentage
+     Generous           1466        69.531378       4.229543       24.271523
+     Moderate           4196       113.124166       3.605833       69.470199
+       Strict            378       168.074074       2.710119        6.258278
+
+THREE USERS WITH SIMILAR AVERAGE RATINGS
+ UserID  RatingCount  AverageRating  RatingStd RaterCategory
+   2908           14       4.071429   1.071612      Generous
+   3244           14       4.071429   0.828742      Generous
+   5317          332       4.072289   1.010915      Generous
+
+COMPARISON OF THEIR RATING HISTORIES
+ UserA  UserB  CommonMovies  TotalUniqueMovies  JaccardSimilarity
+  5317   2908             0                346                0.0
+  5317   3244             0                346                0.0
+  2908   3244             0                 28                0.0
+
+FULL DATASET PROFILE VERSUS TRAINING SPLIT
+                                              Dataset  Users  Items  ObservedRatings  PossibleRatings  Density  Sparsity  Percent_Rating_1  Percent_Rating_2  Percent_Rating_3  Percent_Rating_4  Percent_Rating_5
+     Full cleaned dataset (train + validation + test)   6040   3706          1000209         22384240 4.468363 95.531637          5.616226         10.753453         26.114242         34.889808         22.626271
+Training split (used for the Section 1 Part 1 tables)   6040   3706           640134         22384240 2.859753 97.140247          5.621011         10.791022         26.110939         34.890507         22.586521
+
+TASK 7 - ACTIVITY VERSUS AVERAGE RATING
+                            Measure     Value       PValue
+       Pearson r (count vs average) -0.235340 8.575328e-77
+    Spearman rho (count vs average) -0.209669 5.548306e-61
+Pearson r (log(1+count) vs average) -0.212431 1.376009e-62
+
+ ActivityQuartile  NumberOfUsers  MinRatings  MaxRatings  MeanAverageRating  MedianAverageRating
+Q1 (least active)           1510           7          28           3.771970             3.819805
+               Q2           1510          28          61           3.770656             3.806452
+               Q3           1510          61         134           3.718637             3.753086
+ Q4 (most active)           1510         134        1495           3.543378             3.573716
+
+INTERPRETATION AND ANALYTICAL QUESTIONS
+
+TASK 7 - DO MORE ACTIVE USERS RATE HIGHER OR LOWER?
+Spearman rho = -0.210 (weak), Pearson r = -0.235, Pearson r with log(1+count) = -0.212. The mean user average is 3.772 in the least active quarter and 3.543 in the most active quarter. Conclusion: more active users tend to give lower average ratings, but the relationship is weak: activity explains only about 4.5% of the variance of user averages.
+
+TASK 8 - THREE USERS WITH NEARLY IDENTICAL AVERAGES
+Users [2908, 3244, 5317] have average ratings [4.0714, 4.0714, 4.0723] (largest difference 0.0009). They rated [14, 14, 332] movies, with rating standard deviations [1.072, 0.829, 1.011]. The largest pairwise Jaccard similarity of their rated-movie sets is 0.000 (common movies per pair: [0, 0, 0]). The average only summarises the level of a user's ratings; it says nothing about WHICH movies were rated or how the user's ratings vary, so users with the same average can have completely different histories.
+
+Q1.1 - DOES A STRONG J-SHAPED DISTRIBUTION MEAN SIMILAR PREFERENCES?
+No. A J-shaped distribution only describes the pooled counts of rating values; it does not say which items each user liked. This dataset is not J-shaped, but the same reasoning applies. Rating 4 is the most frequent (34.89%), 57.48% of ratings are 4 or 5 and only 5.62% are 1. Even so, users differ: user averages range from 1.03 to 5.00 (std 0.44); 6.26% of users are Strict and 24.27% are Generous. For 2000 random user pairs with at least 20 co-rated movies (seed 425), the Pearson correlation on the common movies has mean 0.19 and std 0.21; it is negative for 17.2% of the pairs and above 0.5 for only 6.0%. A skewed global distribution therefore coexists with very different individual preferences.
+
+Q1.2 - IDENTICAL AVERAGES BUT OPPOSITE PREFERENCES?
+Yes. On the same four items, User A rates [5, 1, 5, 1] and User B rates [1, 5, 1, 5]. Both averages are 3.00, but they disagree by 4 points on every item. Raw cosine similarity is 0.38 (positive, so a raw-cosine recommender would treat them as moderately similar), while mean-centered cosine and Pearson correlation are -1.00 (perfectly opposite). Implication for collaborative filtering: equal averages are not evidence of shared taste. Similarity must compare ratings item by item on common items, and raw cosine can rank opposite users as neighbours; the average is useful only as a bias to remove (mean-centering).
+
+Q1.3 - IS 5.0 FROM TWO USERS MORE RELIABLE THAN 4.3 FROM 500?
+No. With the global rating standard deviation of 1.12, the standard error of a mean of 2 ratings is about 0.79, against 0.05 for 500 ratings (rough estimate: independent ratings, same spread). In the training data 18 items have an average of exactly 5.0 and 16 of them have at most 2 ratings (maximum 5), while the highest average among the 333 items with at least 500 ratings is 4.55. What can be concluded: the 4.3 average is much better estimated. What cannot be concluded: that the 5.0 item is actually worse (its true mean is simply very uncertain), or that the 4.3 item suits every user (an average hides disagreement between raters, and people who choose to rate an item may not be representative).
+
+Saved results in:
+/mnt/data/AIE425_Group5_Corrected/results/section1_part1
+
+[3/12] Running section1_statistical_analysis/part2_corating_reliability.py
+
+SECTION 1 - PART 2
+============================================================
+Target users: 30
+Eligible target-neighbor pairs: 181170
+Pairs with zero co-rated items: 12370
+Pairs with defined cosine: 168800
+Average overlap, including zero-overlap pairs: 10.34
+Average raw cosine, defined pairs only: 0.9594
+Average Jaccard, all pairs: 0.0402
+
+RAW COSINE BY NUMBER OF CO-RATED ITEMS:
+CoRatedItems  Pairs  MeanRawCosine  MinRawCosine  PercentCosineEqualsOne  MeanJaccard
+           1  18407       1.000000      1.000000              100.000000     0.011289
+           2  18519       0.967230      0.384615               19.007506     0.019717
+           3  16087       0.958844      0.452911                5.799714     0.026125
+         4-9  55553       0.954420      0.490901                0.684031     0.037825
+       10-19  33491       0.951588      0.648075                0.000000     0.057457
+       20-49  22361       0.947451      0.664493                0.000000     0.078642
+         50+   4382       0.941239      0.803287                0.000000     0.114446
+
+RELATIONSHIP BETWEEN COSINE, JACCARD AND OVERLAP:
+                              Measure         Value
+                   DefinedCosinePairs 168800.000000
+        HighCosineCutoff_Top25Percent      0.989918
+       HighJaccardCutoff_Top25Percent      0.059603
+                      PairsHighCosine  42203.000000
+                     PairsHighJaccard  42207.000000
+                      PairsHighOnBoth   1489.000000
+ShareOfHighCosinePairsAlsoHighJaccard      0.035282
+           ShareOfAllPairsHighJaccard      0.250041
+                           MaxJaccard      0.289474
+              SpearmanCosineVsJaccard     -0.366398
+              SpearmanCosineVsCoRated     -0.521137
+             SpearmanJaccardVsCoRated      0.815373
+
+Five low-overlap pairs with high cosine:
+ TargetUser  NeighborUser  CoRatedItems  TargetRatedItems  NeighborRatedItems  UnionItems  RawCosine  Jaccard  OverlapOfSmallerHistory
+       3514             1             1                48                  30          77        1.0 0.012987                 0.033333
+       3514             4             1                48                  15          62        1.0 0.016129                 0.066667
+       3514             6             1                48                  41          88        1.0 0.011364                 0.024390
+       3514             7             1                48                  19          66        1.0 0.015152                 0.052632
+       3514            20             1                48                  14          61        1.0 0.016393                 0.071429
+
+Five pairs with larger overlap:
+ TargetUser  NeighborUser  CoRatedItems  TargetRatedItems  NeighborRatedItems  UnionItems  RawCosine  Jaccard  OverlapOfSmallerHistory
+       1425          1680           266               521                1184        1439   0.946786 0.184851                 0.510557
+       1425          4169           251               521                1495        1765   0.964846 0.142210                 0.481766
+       1425          1941           251               521                1037        1307   0.926375 0.192043                 0.481766
+       1425          2063           230               521                 846        1137   0.930569 0.202287                 0.441459
+       1425          1980           222               521                 830        1129   0.963405 0.196634                 0.426104
+
+Five pairs with high cosine and low Jaccard:
+ TargetUser  NeighborUser  CoRatedItems  TargetRatedItems  NeighborRatedItems  UnionItems  RawCosine  Jaccard  OverlapOfSmallerHistory
+       1425          4651             1               521                  29         549        1.0 0.001821                 0.034483
+       1425          5945             1               521                  21         541        1.0 0.001848                 0.047619
+       1425            79             1               521                  19         539        1.0 0.001855                 0.052632
+       1425           367             1               521                  19         539        1.0 0.001855                 0.052632
+       1425          1526             1               521                  17         537        1.0 0.001862                 0.058824
+
+High agreement but low overlap relative to histories:
+ TargetUser  NeighborUser  CoRatedItems  TargetRatedItems  NeighborRatedItems  UnionItems  RawCosine  Jaccard  OverlapOfSmallerHistory  MeanAbsRatingDifference
+       5340          4042            12               141                 281         410   0.994471 0.029268                 0.085106                 0.250000
+       4661          3193            11               127                 135         251   0.991261 0.043825                 0.086614                 0.272727
+       5103          2293            17               194                 188         365   0.993437 0.046575                 0.090426                 0.294118
+       4826          4364            10               100                 136         226   0.991579 0.044248                 0.100000                 0.300000
+       1496          5526            12               385                 178         551   0.986690 0.021779                 0.067416                 0.333333
+
+INTERPRETATION AND ANALYTICAL QUESTIONS
+
+TASK 1 - CO-RATING COUNTS
+181170 target-neighbour pairs were examined (30 target users x 6039 candidate neighbours with at least one observed training rating). 12370 pairs (6.83%) share no item, so their cosine is undefined (kept as missing, never as zero). The mean overlap is 10.34 items (median 6, 90th percentile 25).
+
+TASK 2 - SMALL OVERLAP BUT HIGH RAW COSINE
+49553 pairs have at most 3 co-rated items and raw cosine >= 0.9. All 18407 pairs with exactly one co-rated item have a raw cosine of exactly 1.0, because for a single common item the cosine is always 1 whatever the two ratings are (a rating of 1 and a rating of 5 give cosine 1.0). A high cosine from so little evidence is not trustworthy.
+
+TASK 3 - PAIRS WITH SUBSTANTIALLY LARGER OVERLAP
+The five largest-overlap pairs share 222 to 266 items. Their raw cosine is 0.926 to 0.965, i.e. LOWER than the 1.000 of the single-item pairs, and their Jaccard is 0.142 to 0.202. More evidence gives a smaller but far more reliable similarity.
+
+TASK 5 - INTERPRETATION OF THE SCATTER PLOT (cosine_vs_overlap.png)
+Mean raw cosine falls as overlap grows: 1.000 at 1 co-rated item, 0.954 at 4-9, 0.947 at 20-49 and 0.941 at 50 or more (Spearman between cosine and overlap = -0.521). The plot has a funnel shape: at low overlap cosine ranges from 0.38 up to 1.0, at high overlap it concentrates near 0.95. Raw cosine of positive ratings is inflated at low overlap, so the highest values come from the least evidence. For 30 of 30 target users, the single neighbour with the highest raw cosine has at most 3 co-rated items.
+
+TASK 4 AND TASK 6 - JACCARD AND ITS RELATION TO COSINE
+Jaccard = |common items| / |union of rated items|. Its maximum here is 0.289, so a fixed threshold such as 0.5 selects nothing; 'high' is therefore defined as the top 25% of each measure (cosine >= 0.990, Jaccard >= 0.060). Of the 42203 high-cosine pairs only 1489 (3.5%) are also high-Jaccard, while 25.0% of all pairs are high-Jaccard. Spearman(cosine, Jaccard) = -0.366 (negative), whereas Spearman(Jaccard, overlap) = 0.815. So high cosine and high Jaccard do NOT necessarily occur together; here they tend to move in opposite directions.
+
+TASK 7 - HIGH AGREEMENT BUT LOW OVERLAP RELATIVE TO FULL HISTORIES
+Raw cosine >= 0.9 holds for 92.5% of all defined pairs, so it cannot define 'high agreement'. Agreement is therefore measured as a mean absolute rating difference on the common items of at most 0.5, with at least 10 common items, raw cosine >= 0.9 and overlap of at most 10% of the smaller rating history (one example per target user). 5 such pairs are saved: 10 to 17 common items, mean absolute difference 0.25 to 0.33, but only 6.7% to 10.0% of the smaller history is shared. These users agree on a small part of their histories, which says little about the rest.
+
+Q1.4 - COSINE 1.0 WITH VERY LOW JACCARD?
+Yes. Let A and B rate their three common items identically, [5, 4, 3]. Cosine = (5*5 + 4*4 + 3*3) / (sqrt(50) * sqrt(50)) = 50 / 50 = 1.0. If A has rated 50 items and B 60, the union is 50 + 60 - 3 = 107 items and Jaccard = 3 / 107 = 0.028. More generally, cosine is 1 whenever the two common-rating vectors are proportional, which is always true for one common item. In the data, the 18407 pairs with a single co-rated item all have cosine 1.0 and a mean Jaccard of only 0.0113 (maximum 0.0357).
+
+Q1.5 - SHOULD THE NEIGHBOUR WITH 30 CO-RATINGS ALWAYS BE PREFERRED?
+No. More co-ratings give more evidence, but evidence is not agreement: a neighbour with 30 common items can still disagree with the target, and one with 3 common items can agree well. In this data, pairs with at least 30 co-rated items have mean raw cosine 0.944 and minimum 0.664, so large overlap does not guarantee a high similarity either. A principled rule weights similarity by evidence: with significance weighting DS = sim * min(n / beta, 1) and beta = 10 (illustrative similarity values), A (sim 0.99, n = 3) scores 0.297 and B (sim 0.8, n = 30) scores 0.800, so B wins here; but if B's similarity were only 0.25, A would score 0.297 against 0.250, and A would win. Neither neighbour should be chosen by overlap alone.
+
+Q1.6 - DOES MORE CO-RATED ITEMS NECESSARILY INCREASE COSINE?
+No. A=[5, 1], B=[5, 1] has cosine 1.000. Adding a third co-rated item with A=5 and B=1 gives A=[5, 1, 5], B=[5, 1, 1] and cosine 0.835: the overlap grew from 2 to 3 and the similarity fell. The same happens in the data: mean raw cosine is 1.000 at 1 co-rated item and 0.941 at 50 or more.
+
+FIVE DOCUMENTED COUNTEREXAMPLES (see five_counterexamples.csv)
+CE1: Perfect raw cosine from a single co-rated item [target 3514 / neighbour 1; co-rated 1; raw cosine 1.0000; Jaccard 0.0130]
+CE2: Same target, far more co-rated items, LOWER cosine [target 3514 / neighbour 4169; co-rated 31; raw cosine 0.9819; Jaccard 0.0205]
+CE3: Cosine 1.0 but very low Jaccard [target 1425 / neighbour 4651; co-rated 1; raw cosine 1.0000; Jaccard 0.0018]
+CE4: Close agreement on common items (mean |difference| = 0.25) but only 8.5% of the smaller history overlaps [target 5340 / neighbour 4042; co-rated 12; raw cosine 0.9945; Jaccard 0.0293]
+CE5: Adding a third co-rated item lowers cosine from 1.000 (A=[5,1], B=[5,1]) to 0.835 (A=[5,1,5], B=[5,1,1]) [synthetic case; co-rated 3; raw cosine 0.8354; Jaccard n/a]
+
+Saved results to: /mnt/data/AIE425_Group5_Corrected/results/section1_part2
+
+[4/12] Running section1_statistical_analysis/build_section1_diagnostic.py
+
+SECTION 1 - DIAGNOSTIC CONCLUSION
+Dataset characteristics most likely to affect the Section 2 and Section 3 experiments. All numbers are computed from the saved Section 1 results; statements about future effects are expectations to be tested, not results.
+
+1. HIGH SPARSITY AND VERY SMALL OVERLAPS
+The full cleaned dataset has 6040 users, 3706 items and 1000209 ratings (density 4.47%, sparsity 95.53%). The experiments learn from the training split only: 640134 ratings, density 2.86%, sparsity 97.14%. Between a target user and a candidate neighbour the mean overlap is 10.34 co-rated items (median 6); 6.83% of pairs share no item at all, so their similarity is undefined. Expectation: many requested predictions will have few usable neighbours, so coverage must always be reported next to MAE and RMSE.
+
+2. RAW COSINE IS SATURATED AND MISLEADING AT LOW OVERLAP
+The mean raw cosine is 0.959 and 92.5% of the defined pairs have raw cosine >= 0.9, because all ratings are positive. All 18407 pairs with a single co-rated item have cosine exactly 1.0, and for 30 of 30 target users the highest-cosine neighbour has at most 3 co-rated items. Expectation: raw-cosine neighbourhoods will be dominated by users with almost no shared evidence, so mean-centered similarities and significance weighting must be tested against it.
+
+3. USER RATING BIAS
+The rating distribution is skewed towards high values: rating 4 is the most frequent (34.89%), 57.48% of ratings are 4 or 5 and the global mean is 3.58. Users differ systematically in level: 6.26% are Strict (mean average 2.71), 69.47% Moderate and 24.27% Generous (mean average 4.23); user averages range from 1.03 to 5.00. Expectation: methods that remove the user mean (mean-centered cosine, Pearson, adjusted cosine) are the natural candidates, and a clustering based only on average rating would group users by rating level, not by taste.
+
+4. UNEVEN ACTIVITY (LONG TAIL)
+User activity ranges from 7 to 1495 training ratings (median 61); the top 10% most active users provide 38.07% of all training ratings. The top 10% most rated items receive 44.44% of the ratings, while 579 items (15.6%) have fewer than 10 training ratings. More active users also tend to give slightly lower averages (Spearman -0.210, a weak relationship). Expectation: item-based and popular-item results will differ from those for rarely rated items, and activity (log-scaled) is a meaningful clustering feature.
+
+5. WHICH SIGNIFICANCE-WEIGHTING THRESHOLDS ARE MEANINGFUL
+Share of target-candidate pairs with at least beta co-rated items (full weight under significance weighting), and the number of such candidate neighbours per target user:
+  beta = 5: 56.53% of pairs; 3414 neighbours per target on average (minimum 1532, maximum 5680); 0 of 30 targets have fewer than 10 such neighbours (0 of them in the Low-activity tier).
+  beta = 10: 33.25% of pairs; 2008 neighbours per target on average (minimum 251, maximum 4566); 0 of 30 targets have fewer than 10 such neighbours (0 of them in the Low-activity tier).
+  beta = 20: 14.76% of pairs; 891 neighbours per target on average (minimum 0, maximum 3037); 4 of 30 targets have fewer than 10 such neighbours (4 of them in the Low-activity tier).
+  beta = 40: 4.08% of pairs; 246 neighbours per target on average (minimum 0, maximum 1603); 12 of 30 targets have fewer than 10 such neighbours (10 of them in the Low-activity tier).
+All four values lie inside the observed overlap range (maximum overlap 266), so none is excluded a priori. A larger beta is expected to trade coverage for reliability: at beta = 40, 12 of 30 targets have fewer than 10 full-weight candidates. Neighbours with smaller overlap are down-weighted, not removed, so the actual effect on accuracy and coverage must be measured in Section 2.
+
+CONCLUSION
+The dataset is sparse, positively skewed, biased by user rating level and strongly unequal in activity. The main risk for neighbourhood methods is that the most similar-looking neighbours are those with the least evidence. Sections 2 and 3 must therefore be judged on MAE and RMSE together with coverage, with a consistent set of evaluated test pairs, and any claimed improvement must be supported by the measured results of those sections.
+
+Saved results to: /mnt/data/AIE425_Group5_Corrected/results/section1_part2
+
+[5/12] Running section2_neighborhood_cf/user_based/user_based_cf_analysis.py
+Calculated 181,170 target-neighbor pairs in 1.3 seconds.
+
+SECTION 2 PART 1 FINISHED
+Case 1 test metrics:
+Split               Method  Beta  K  Requested  Predicted      MAE     RMSE  CoveragePercent
+ Test           Raw Cosine     0 10       1216       1216 0.792590 0.990417       100.000000
+ Test Mean-Centered Cosine     0 10       1216       1216 0.756383 0.957211       100.000000
+ Test              Pearson     0 10       1216       1215 0.765721 0.974712        99.917763
+
+Best beta by validation:
+              Method      Split  Beta  K  Requested  Predicted      MAE     RMSE  CoveragePercent
+Mean-Centered Cosine Validation    40 10        909        909 0.687316 0.892921            100.0
+             Pearson Validation    40 10        909        909 0.689426 0.898094            100.0
+          Raw Cosine Validation    40 10        909        909 0.724565 0.927179            100.0
+
+Case 3 test metrics:
+Split               Method  Beta  K  Requested  Predicted      MAE     RMSE  CoveragePercent
+ Test Mean-Centered Cosine    40  5       1216       1216 0.733985 0.961917       100.000000
+ Test Mean-Centered Cosine    40 10       1216       1216 0.713548 0.929417       100.000000
+ Test Mean-Centered Cosine    40 20       1216       1216 0.697906 0.909830       100.000000
+ Test Mean-Centered Cosine    40 40       1216       1216 0.697712 0.905432       100.000000
+ Test              Pearson    40  5       1216       1215 0.758033 0.980317        99.917763
+ Test              Pearson    40 10       1216       1215 0.722700 0.938936        99.917763
+ Test              Pearson    40 20       1216       1215 0.706253 0.918547        99.917763
+ Test              Pearson    40 40       1216       1215 0.709114 0.919444        99.917763
+ Test           Raw Cosine    40  5       1216       1216 0.749320 0.970137       100.000000
+ Test           Raw Cosine    40 10       1216       1216 0.733161 0.950857       100.000000
+ Test           Raw Cosine    40 20       1216       1216 0.726465 0.936658       100.000000
+ Test           Raw Cosine    40 40       1216       1216 0.726027 0.934482       100.000000
+
+Ranking-change cases: 90
+Results folder: /mnt/data/AIE425_Group5_Corrected/results/section2_part1
+
+[6/12] Running section2_neighborhood_cf/user_based/build_section2_part1_evidence.py
+Dynamic evidence generated from target users: [270, 293, 351, 794, 943, 945, 1002, 1096, 1425, 1446, 1496, 1543, 2144, 2285, 2468, 3173, 3514, 3861, 3991, 4001, 4072, 4661, 4826, 5103, 5222, 5340, 5485, 5556, 5709, 6006]
+Q2.1 pair: 5709 4927 overlap 10 raw 0.931 Pearson -0.8305
+Q2.3 prediction-spread example: 1496 1975 0.0
+
+[7/12] Running section2_neighborhood_cf/user_based/build_detailed_case_evidence.py
+Detailed cases created for: [(3514, 5267, [912, 1235, 1252, 1296, 1354, 2019, 2302, 3147]), (351, 4773, [527, 1127, 1198, 1517, 1608, 3082])]
+Rows: 42
+
+[8/12] Running section2_neighborhood_cf/item_based/item_based_cf_analysis.py
+
+POPULARITY GROUP DISCOUNT COMPARISON:
+PopularityGroup DiscountSetting  Beta  Requested  Predicted      MAE     RMSE  CoveragePercent
+        Popular     No Discount   NaN         37          0      NaN      NaN         0.000000
+     Infrequent     No Discount   NaN          2          2 0.250000 0.353553       100.000000
+        Popular          Beta=5   5.0         37          6 0.500000 0.707107        16.216216
+     Infrequent          Beta=5   5.0          2          2 0.000189 0.000267       100.000000
+        Popular         Beta=10  10.0         37         15 0.369661 0.594246        40.540541
+     Infrequent         Beta=10  10.0          2          2 0.377681 0.410104       100.000000
+        Popular         Beta=20  20.0         37         23 0.609058 0.909793        62.162162
+     Infrequent         Beta=20  20.0          2          2 0.377681 0.410104       100.000000
+        Popular         Beta=40  40.0         37         31 0.615950 0.863820        83.783784
+     Infrequent         Beta=40  40.0          2          2 0.377681 0.410104       100.000000
+
+COMMON TEST PAIRS COMPARISON:
+                         Method  Beta  K  Requested  Predicted      MAE     RMSE  CoveragePercent
+User-Based Mean-Centered Cosine    40 40         39         39 0.687760 0.897649       100.000000
+     Item-Based Adjusted Cosine    40 10         39         33 0.601509 0.843299        84.615385
+
+OVERALL COVERAGE COMPARISON:
+                         Method  Beta  K  EligibleTestRequests  SuccessfulPredictions  CoveragePercent                                                  EvaluationScope
+User-Based Mean-Centered Cosine    40 40                  1216                   1216       100.000000                    All eligible test ratings for 30 target users
+     Item-Based Adjusted Cosine    40 10                    39                     33        84.615385 Test ratings for the 20 selected items among the 30 target users
+
+Verified common requested pairs: 39
+SECTION 2 PART 2 FINISHED
+Selected target items: 20 (10 popular + 10 infrequent)
+Validation metrics by beta:
+      Split  Beta  Requested  Predicted      MAE     RMSE  CoveragePercent
+Validation     5         34         16 0.598882 0.827487        47.058824
+Validation    10         34         23 0.569617 0.732793        67.647059
+Validation    20         34         28 0.635641 0.812814        82.352941
+Validation    40         34         33 0.724857 0.914253        97.058824
+Best item-based beta: 40
+Validation-selected user-based configuration: Mean-Centered Cosine beta= 40 K= 40
+Best item-based test metrics (all users, selected items): {'Split': 'Test', 'Beta': 40, 'Requested': 39, 'Predicted': 33, 'MAE': 0.6015094950187645, 'RMSE': 0.8432994582786457, 'CoveragePercent': 84.61538461538461}
+Best item-based common-scope test metrics (30 targets): {'Split': 'TestSelectedItems', 'Beta': 40, 'Requested': 39, 'Predicted': 33, 'MAE': 0.6015094950187645, 'RMSE': 0.8432994582786457, 'CoveragePercent': 84.61538461538461}
+User vs item same test observations:
+                          Method  Beta  K  Requested  Predicted      MAE     RMSE  CoveragePercent
+User-Based Mean-Centered Cosine    40 40         39         39 0.687760 0.897649       100.000000
+     Item-Based Adjusted Cosine    40 10         39         33 0.601509 0.843299        84.615385
+Output: /mnt/data/AIE425_Group5_Corrected/results/section2_part2
+
+[9/12] Running section2_neighborhood_cf/build_prediction_difference_evidence.py
+Saved numeric explanation for 10 prediction-difference cases
+
+[10/12] Running section2_neighborhood_cf/benchmark_section2_cost.py
+Calculated 181,170 target-neighbor pairs in 1.4 seconds.
+SECTION 2 COST BENCHMARK COMPLETE
+                                   Stage  WallClockSeconds  OutputRows  OutputDataFrameBytes                                           Notes
+        User-based: build user histories          0.613537        6040                   NaN                         Training user histories
+User-based: target-neighbor similarities          1.665678      181170             8696292.0 30 target users against eligible training users
+  User-based: test prediction/evaluation          0.713481        1216                   NaN             Mean-Centered Cosine, beta=40, k=40
+       Item-based: build sparse matrices          0.169927        3706                   NaN   Sparse user-item rating and centered matrices
+Item-based: adjusted-cosine similarities          0.957916       74100             2371332.0    20 target items against 3706 candidate items
+  Item-based: test prediction/evaluation          0.020373          39                   NaN  Adjusted cosine, beta=40, top-10 similar items
+Problem size:
+                                     Quantity  Value
+                            Training ratings 640134
+                          Validation ratings 160033
+                                Test ratings 200042
+                                Target users     30
+                              Training users   6040
+                              Training items   3706
+      User-based target-neighbor comparisons 181170
+Item-based target-item candidate comparisons  74100
+Saved to: /mnt/data/AIE425_Group5_Corrected/results/section2_cost
+
+[11/12] Running section3_clustering_cf/run_section3.py
+
+===== Running section3_clustering_cf/kmeans/clustering_quality.py =====
+Section 3 Part 1 complete
+Training-only feature rows: 6040
+Elbow K: 15 Highest silhouette K: 20 Selected K: 15
+ K        WCSS  SilhouetteScore  SilhouetteSampleSize  FeatureExtractionSeconds  StandardizationSeconds  KMeansFitSeconds  SilhouetteSeconds  SmallestClusterUsers  LargestClusterUsers  ElbowK  HighestSilhouetteK  SelectedK
+ 5 6866.791797         0.240063                  2000                  0.070142                0.002187          0.041095           0.040713                   724                 1657      15                  20         15
+10 4520.263879         0.239498                  2000                  0.070142                0.002187          0.074371           0.033480                   313                  884      15                  20         15
+15 3527.736853         0.231132                  2000                  0.070142                0.002187          0.105472           0.034752                   171                  606      15                  20         15
+20 2952.467238         0.240118                  2000                  0.070142                0.002187          0.126544           0.029400                   136                  474      15                  20         15
+30 2305.143752         0.218094                  2000                  0.070142                0.002187          0.159337           0.031396                     4                  316      15                  20         15
+50 1632.966220         0.219022                  2000                  0.070142                0.002187          0.260758           0.031288                     4                  214      15                  20         15
+                             Method  Requested  Predicted      MAE     RMSE  CoveragePercent   SelectedSimilarity  Beta  NeighborhoodK  ClusterCount
+               Global user-based CF       1216       1216 0.697712 0.905432         100.0000 Mean-Centered Cosine    40             40           NaN
+Strict cluster user-based CF (K=15)       1216       1197 0.730620 0.941158          98.4375 Mean-Centered Cosine    40             40          15.0
+ K              Method  Requested  Predicted      MAE     RMSE  CoveragePercent  TargetUserSimilarityComparisons  SimilarityStageSeconds  PredictionStageSeconds  TheoreticalWithinClusterPairComparisons  SelectedTargetClusterCandidateComparisons
+ 5  Strict cluster K=5       1216       1214 0.711951 0.913316        99.835526                            39144                1.348918                0.210712                                  3918107                                      39144
+10 Strict cluster K=10       1216       1203 0.713814 0.915856        98.930921                            20719                0.732834                0.176146                                  2017995                                      20719
+15 Strict cluster K=15       1216       1197 0.730620 0.941158        98.437500                            15056                0.511162                0.136548                                  1345039                                      15056
+20 Strict cluster K=20       1216       1195 0.740828 0.952360        98.273026                            10724                0.369073                0.159010                                  1017651                                      10724
+30 Strict cluster K=30       1216       1174 0.755464 0.974000        96.546053                             7342                0.295419                0.201778                                   703116                                       7342
+50 Strict cluster K=50       1216       1145 0.770665 0.994109        94.161184                             4579                0.190780                0.148634                                   430273                                       4579
+Selected strict-cluster similarity seconds: 0.5111623559999998
+Selected strict-cluster prediction seconds: 0.13654831700000614
+
+===== Running section3_clustering_cf/neighbor_preservation/missing_neighbor_analysis.py =====
+Section 3 Part 2 complete
+Average NP@10: 0.05333333333333334
+Selected K: 15
+Five lowest-preservation users:
+  UserID  NP@10  PreservedNeighbors  ExcludedTop10Neighbors
+    270    0.0                   0                      10
+    293    0.0                   0                      10
+    351    0.0                   0                      10
+    794    0.0                   0                      10
+    943    0.0                   0                      10
+NP@10 vs strict user MAE Spearman rho: -0.07817590222607598 p: 0.6813496229321768
+Boundary change summary:
+  RequestedTestPairs  BothMethodsPredicted  BoundaryImproved  BoundaryWorsened  UnchangedAbsoluteError  StrictOnlyPredictions  BoundaryOnlyPredictions
+               1216                  1197               414               392                     391                      0                        6
+                                              Method  Requested  Predicted      MAE     RMSE  CoveragePercent  KMeansK           Similarity  Beta  NeighborhoodK
+                                Global user-based CF       1216       1216 0.697712 0.905432       100.000000      NaN Mean-Centered Cosine    40             40
+                 Strict cluster user-based CF (K=15)       1216       1197 0.730620 0.941158        98.437500     15.0 Mean-Centered Cosine    40             40
+Boundary-relaxed cluster CF (K=15, up to 5 external)       1216       1203 0.729407 0.936137        98.930921     15.0 Mean-Centered Cosine    40             40
+External candidate summary:
+        ExternalNeighborsAdded  StrictClusterCandidateCount  BoundaryCandidateCount
+count                    30.0                    30.000000               30.000000
+mean                      5.0                   325.700000              330.700000
+std                       0.0                    86.932058               86.932058
+min                       5.0                   168.000000              173.000000
+25%                       5.0                   261.500000              266.500000
+50%                       5.0                   324.500000              329.500000
+75%                       5.0                   398.500000              403.500000
+max                       5.0                   457.000000              462.000000
+Common-pair cluster comparison:
+                       Method  Requested  Predicted      MAE     RMSE  CoveragePercent
+        Global user-based CF         39         39 0.687760 0.897649            100.0
+Strict cluster user-based CF         39         39 0.663016 0.809241            100.0
+ Boundary-relaxed cluster CF         39         39 0.682657 0.833384            100.0
+
+===== Running section3_clustering_cf/complexity/complexity_analysis.py =====
+Calculated 181,170 target-neighbor pairs in 1.7 seconds.
+Section 3 Part 3 complete
+Global comparisons: 18,237,780
+Selected K: 15 C_cluster: 1,345,039 Reduction: 92.62%
+Global vs strict measured time: 2.213818902000071 0.6228458010000395
+                                 Strategy  SimilarityStageSeconds  NeighborRetrievalSeconds  PredictionStageSeconds  EndToEndSeconds  SimilarityComparisonsFor30Targets  CrossClusterSearchComparisons                                                                                                                                                                                                                       Notes  GlobalSimilarityPreprocessingComparisons
+                     Global user-based CF                1.923479                  0.000000                0.290340         2.213819                             181170                              0                                                                                                                                                         All 6,039 eligible users compared with each of the 30 target users.                                       NaN
+      Strict cluster user-based CF (K=15)                0.494040                  0.000000                0.128806         0.622846                              15056                              0                                                                                                                                                  Similarities are computed only against users in the target user's cluster.                                       NaN
+Boundary-relaxed CF (K=15, cached top-10)                0.000000                  0.067341                0.140583         0.207924                              15056                            300 Incremental online stage scans 300 cached global top-10 entries and adds 150 external neighbors. The global similarity preprocessing (1.9235s; 181170 target-neighbor comparisons) is required offline to create the cache.                                  181170.0
+                                          Method  Requested  Predicted      MAE     RMSE  CoveragePercent                                                                          CommonEvaluationScope
+                            Global user-based CF         39         39 0.687760 0.897649       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+                            Global item-based CF         39         33 0.601509 0.843299        84.615385 The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+          Strict clustering-based user CF (K=15)         39         39 0.663016 0.809241       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+Boundary-relaxed clustering-based user CF (K=15)         39         39 0.682657 0.833384       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items
+Memory estimates:
+                                                   Matrix       Dimensions  EstimatedBytes  EstimatedMiB                                             Calculation
+                Dense global user-user similarity matrix      6040 x 6040       291852800    278.332520                          m * m * 8 bytes (64-bit float)
+                      Dense within-cluster blocks (K=15) sum of 15 blocks        21568944     20.569748                 sum(m_c * m_c) * 8 bytes (64-bit float)
+                       Dense item-item similarity matrix      3706 x 3706       109875488    104.785431              n_items * n_items * 8 bytes (64-bit float)
+Stored global top-10 shortlist for selected target users          30 x 10           14400      0.013733 Actual pandas table memory, not a dense matrix estimate
+
+===== Running section3_clustering_cf/final_engineering_decision.py =====
+Section 3 Part 4 complete
+                                          Method  Requested  Predicted      MAE     RMSE  CoveragePercent                                                                          CommonEvaluationScope                                                     ComparisonType  SimilarityComparisons  TargetUserComparisons  SimilaritySeconds  RetrievalSeconds  PredictionSeconds  EndToEndSeconds  EstimatedDenseMemoryMiB                                                                                     Limitations
+                            Global user-based CF         39         39 0.687760 0.897649       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items                              User-user; full theoretical all-pairs               18237780                 181170           1.923479          0.000000           0.290340         2.213819               278.332520                   Highest full-target accuracy and coverage; requires global similarity search.
+                            Global item-based CF         39         33 0.601509 0.843299        84.615385 The same matched test user-item pairs: 30 target users and the selected Section 2 target items                            20 target items × 3,705 candidate items                  74100                  74100           0.957916          0.169927           0.020373         1.148217               104.785431      Adjusted cosine; common scope has lower coverage. Infrequent-item test evidence is sparse.
+          Strict clustering-based user CF (K=15)         39         39 0.663016 0.809241       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items               Within-cluster user-user pairs; full theoretical sum                1345039                  15056           0.494040          0.000000           0.128806         0.622846                20.569748              Excludes many global top-10 users; some target predictions lose coverage/accuracy.
+Boundary-relaxed clustering-based user CF (K=15)         39         39 0.682657 0.833384       100.000000 The same matched test user-item pairs: 30 target users and the selected Section 2 target items Global top-10 preprocessing plus cached cluster-boundary shortlist               18237780                 181170           1.923479          0.067341           0.140583         2.131403               278.346252 Adds up to five external neighbors but depends on the global top-10 cache and its offline cost.
+Recommendation: strict clustering-based user CF at K= 15
+Theoretical comparison reduction: 92.62%
+Measured target-stage time reduction: 71.87%
+Memory reduction: 92.61%
+
+Section 3 completed successfully. Outputs: results/section3/
+
+[12/12] Running report/build_integrated_report.py
+Created: /mnt/data/AIE425_Group5_Corrected/report/AIE425_Assignment_1_Group5_Report.docx
+Created: /mnt/data/AIE425_Group5_Corrected/report/AIE425_Assignment_1_Group5_Report.pdf
+Report blocks: 105
+
+Complete pipeline finished successfully.
+Generated report: report/AIE425_Assignment_1_Group5_Report.pdf
+Editable report: report/AIE425_Assignment_1_Group5_Report.docx

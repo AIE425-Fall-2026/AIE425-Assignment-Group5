@@ -1,0 +1,5 @@
+Matrix,Dimensions,EstimatedBytes,EstimatedMiB,Calculation
+Dense global user-user similarity matrix,6040 x 6040,291852800,278.33251953125,m * m * 8 bytes (64-bit float)
+Dense within-cluster blocks (K=15),sum of 15 blocks,21568944,20.569747924804688,sum(m_c * m_c) * 8 bytes (64-bit float)
+Dense item-item similarity matrix,3706 x 3706,109875488,104.78543090820312,n_items * n_items * 8 bytes (64-bit float)
+Stored global top-10 shortlist for selected target users,30 x 10,14400,0.01373291015625,"Actual pandas table memory, not a dense matrix estimate"

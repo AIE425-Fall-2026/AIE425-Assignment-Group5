@@ -1,0 +1,28 @@
+SECTION 2 PART 1 - DISCUSSION QUESTIONS
+
+Q2.1: Yes. Raw cosine compares rating magnitudes and can remain high when two users rate the same items at similarly high numerical levels. Pearson first subtracts each user's mean on the co-rated items; if their deviations move in opposite directions, Pearson can be strongly negative.
+
+Q2.2: No. Mean-centering can remove personal rating-scale bias, but it can also amplify noise when overlap is small or when centered vectors have very small norms. A user's overall mean may also differ from their mean on the small set of co-rated items.
+
+Q2.3: Yes. Different similarity measures can reorder neighbors. If the selected neighbors have similar ratings and deviations for a particular target item, the weighted prediction can remain unchanged or nearly unchanged despite a different ranking.
+
+Q2.4: For a negative similarity s, multiplying by min(n/beta, 1), where the factor is between zero and one, moves s toward zero when n is below beta. Its absolute value decreases while its numerical value increases. Since this project selects positive neighbors for prediction, negative values are excluded from the positive-neighbor lists and predictions; they remain in the similarity table for analysis.
+
+Q2.5: A larger beta shrinks similarities more strongly for pairs with overlap below beta, which can reduce coverage when too few eligible neighbors remain. In this run, coverage stayed at 100% for all tested beta values, so a coverage reduction was not observed in this dataset.
+
+Q2.6: Yes, the optimal beta can differ because the measures have different score distributions and overlap patterns. The validation-selected beta can differ across measures; the selected values are recorded in best_beta_by_validation.csv.
+
+Q2.7: Under the implemented discount DS = s * min(n/beta, 1), a lower raw similarity with sufficiently larger overlap can exceed a higher raw similarity with very small overlap after discounting. Example: with beta=10, s1=0.90 and n1=2 gives DS1=0.90*(2/10)=0.18; s2=0.50 and n2=30 gives DS2=0.50*1=0.50. Thus the lower raw similarity becomes more influential after discounting because its overlap is much larger.
+
+Q2.8: Same mathematical effect as Q2.4: discounting moves negative values toward zero. Negative and undefined similarities are not used as positive prediction neighbors; undefined values are excluded.
+
+Discount formula used consistently in code and results: DS(u,v) = similarity(u,v) * min(common_items(u,v)/beta, 1).
+
+Prediction convention: prediction = target-user mean + weighted sum of each neighbor's (rating - neighbor mean), divided by the sum of absolute positive similarities. Predictions are clipped to the valid 1-5 rating range. Only target users' validation/test ratings are evaluated. Validation chooses beta; test is used for final reporting.
+
+NUMERIC EVIDENCE FROM THE CURRENT FIXED SPLIT
+
+Q2.1 observed pair: target user 5709 and neighbor 4927 share 10 items. Raw cosine = 0.931, mean-centered cosine = -0.805, and Pearson = -0.830. The common-item ratings are saved in similarity_ranking_numeric_examples.csv.
+Q2.2 observed counterexample: target user 5103, item 1779, actual rating 5; raw-cosine prediction 3.9153 (absolute error 1.0847) versus mean-centered prediction 2.7470 (absolute error 2.2530). Mean-centering therefore does not improve every individual prediction.
+Q2.3 observed example: user 1496, item 1975 has predictions 1.0000, 1.0000, and 1.0000 (spread 0.000000) despite different top-neighbor rankings. This occurs when the different weighted evidence produces the same final estimate (including possible rating-boundary clipping).
+The file discount_improved_and_worsened_examples.csv contains actual test examples for each method using its validation-selected beta; test data was not used to choose beta.

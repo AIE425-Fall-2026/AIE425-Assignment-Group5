@@ -1,0 +1,3 @@
+Method,CommonSuccessfullyPredictedPairs,MAE,RMSE
+User-Based Mean-Centered Cosine,33,0.6226675009722767,0.8415244348427178
+Item-Based Adjusted Cosine,33,0.6015094950187645,0.8432994582786457

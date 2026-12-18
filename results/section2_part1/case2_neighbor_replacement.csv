@@ -1,0 +1,13 @@
+Method,Beta,AverageReplacedPerTarget,ReplacementPercent
+Raw Cosine,5,6.433333333333334,64.33333333333333
+Raw Cosine,10,10.0,100.0
+Raw Cosine,20,10.0,100.0
+Raw Cosine,40,10.0,100.0
+Mean-Centered Cosine,5,9.966666666666667,99.66666666666667
+Mean-Centered Cosine,10,10.0,100.0
+Mean-Centered Cosine,20,10.0,100.0
+Mean-Centered Cosine,40,10.0,100.0
+Pearson,5,8.633333333333333,86.33333333333333
+Pearson,10,9.933333333333334,99.33333333333334
+Pearson,20,10.0,100.0
+Pearson,40,10.0,100.0

@@ -1,0 +1,33 @@
+TASK 1 - CO-RATING COUNTS
+181170 target-neighbour pairs were examined (30 target users x 6039 candidate neighbours with at least one observed training rating). 12370 pairs (6.83%) share no item, so their cosine is undefined (kept as missing, never as zero). The mean overlap is 10.34 items (median 6, 90th percentile 25).
+
+TASK 2 - SMALL OVERLAP BUT HIGH RAW COSINE
+49553 pairs have at most 3 co-rated items and raw cosine >= 0.9. All 18407 pairs with exactly one co-rated item have a raw cosine of exactly 1.0, because for a single common item the cosine is always 1 whatever the two ratings are (a rating of 1 and a rating of 5 give cosine 1.0). A high cosine from so little evidence is not trustworthy.
+
+TASK 3 - PAIRS WITH SUBSTANTIALLY LARGER OVERLAP
+The five largest-overlap pairs share 222 to 266 items. Their raw cosine is 0.926 to 0.965, i.e. LOWER than the 1.000 of the single-item pairs, and their Jaccard is 0.142 to 0.202. More evidence gives a smaller but far more reliable similarity.
+
+TASK 5 - INTERPRETATION OF THE SCATTER PLOT (cosine_vs_overlap.png)
+Mean raw cosine falls as overlap grows: 1.000 at 1 co-rated item, 0.954 at 4-9, 0.947 at 20-49 and 0.941 at 50 or more (Spearman between cosine and overlap = -0.521). The plot has a funnel shape: at low overlap cosine ranges from 0.38 up to 1.0, at high overlap it concentrates near 0.95. Raw cosine of positive ratings is inflated at low overlap, so the highest values come from the least evidence. For 30 of 30 target users, the single neighbour with the highest raw cosine has at most 3 co-rated items.
+
+TASK 4 AND TASK 6 - JACCARD AND ITS RELATION TO COSINE
+Jaccard = |common items| / |union of rated items|. Its maximum here is 0.289, so a fixed threshold such as 0.5 selects nothing; 'high' is therefore defined as the top 25% of each measure (cosine >= 0.990, Jaccard >= 0.060). Of the 42203 high-cosine pairs only 1489 (3.5%) are also high-Jaccard, while 25.0% of all pairs are high-Jaccard. Spearman(cosine, Jaccard) = -0.366 (negative), whereas Spearman(Jaccard, overlap) = 0.815. So high cosine and high Jaccard do NOT necessarily occur together; here they tend to move in opposite directions.
+
+TASK 7 - HIGH AGREEMENT BUT LOW OVERLAP RELATIVE TO FULL HISTORIES
+Raw cosine >= 0.9 holds for 92.5% of all defined pairs, so it cannot define 'high agreement'. Agreement is therefore measured as a mean absolute rating difference on the common items of at most 0.5, with at least 10 common items, raw cosine >= 0.9 and overlap of at most 10% of the smaller rating history (one example per target user). 5 such pairs are saved: 10 to 17 common items, mean absolute difference 0.25 to 0.33, but only 6.7% to 10.0% of the smaller history is shared. These users agree on a small part of their histories, which says little about the rest.
+
+Q1.4 - COSINE 1.0 WITH VERY LOW JACCARD?
+Yes. Let A and B rate their three common items identically, [5, 4, 3]. Cosine = (5*5 + 4*4 + 3*3) / (sqrt(50) * sqrt(50)) = 50 / 50 = 1.0. If A has rated 50 items and B 60, the union is 50 + 60 - 3 = 107 items and Jaccard = 3 / 107 = 0.028. More generally, cosine is 1 whenever the two common-rating vectors are proportional, which is always true for one common item. In the data, the 18407 pairs with a single co-rated item all have cosine 1.0 and a mean Jaccard of only 0.0113 (maximum 0.0357).
+
+Q1.5 - SHOULD THE NEIGHBOUR WITH 30 CO-RATINGS ALWAYS BE PREFERRED?
+No. More co-ratings give more evidence, but evidence is not agreement: a neighbour with 30 common items can still disagree with the target, and one with 3 common items can agree well. In this data, pairs with at least 30 co-rated items have mean raw cosine 0.944 and minimum 0.664, so large overlap does not guarantee a high similarity either. A principled rule weights similarity by evidence: with significance weighting DS = sim * min(n / beta, 1) and beta = 10 (illustrative similarity values), A (sim 0.99, n = 3) scores 0.297 and B (sim 0.8, n = 30) scores 0.800, so B wins here; but if B's similarity were only 0.25, A would score 0.297 against 0.250, and A would win. Neither neighbour should be chosen by overlap alone.
+
+Q1.6 - DOES MORE CO-RATED ITEMS NECESSARILY INCREASE COSINE?
+No. A=[5, 1], B=[5, 1] has cosine 1.000. Adding a third co-rated item with A=5 and B=1 gives A=[5, 1, 5], B=[5, 1, 1] and cosine 0.835: the overlap grew from 2 to 3 and the similarity fell. The same happens in the data: mean raw cosine is 1.000 at 1 co-rated item and 0.941 at 50 or more.
+
+FIVE DOCUMENTED COUNTEREXAMPLES (see five_counterexamples.csv)
+CE1: Perfect raw cosine from a single co-rated item [target 3514 / neighbour 1; co-rated 1; raw cosine 1.0000; Jaccard 0.0130]
+CE2: Same target, far more co-rated items, LOWER cosine [target 3514 / neighbour 4169; co-rated 31; raw cosine 0.9819; Jaccard 0.0205]
+CE3: Cosine 1.0 but very low Jaccard [target 1425 / neighbour 4651; co-rated 1; raw cosine 1.0000; Jaccard 0.0018]
+CE4: Close agreement on common items (mean |difference| = 0.25) but only 8.5% of the smaller history overlaps [target 5340 / neighbour 4042; co-rated 12; raw cosine 0.9945; Jaccard 0.0293]
+CE5: Adding a third co-rated item lowers cosine from 1.000 (A=[5,1], B=[5,1]) to 0.835 (A=[5,1,5], B=[5,1,1]) [synthetic case; co-rated 3; raw cosine 0.8354; Jaccard n/a]

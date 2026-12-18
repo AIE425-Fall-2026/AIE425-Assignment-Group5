@@ -1,0 +1,3 @@
+Method,Requested,Predicted,MAE,RMSE,CoveragePercent,SelectedSimilarity,Beta,NeighborhoodK,ClusterCount
+Global user-based CF,1216,1216,0.6977119010038063,0.9054321601085585,100.0,Mean-Centered Cosine,40,40,
+Strict cluster user-based CF (K=15),1216,1197,0.7306198767225229,0.9411575281857865,98.4375,Mean-Centered Cosine,40,40,15.0

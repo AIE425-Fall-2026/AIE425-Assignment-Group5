@@ -1,0 +1,4 @@
+Strategy,SimilarityStageSeconds,NeighborRetrievalSeconds,PredictionStageSeconds,EndToEndSeconds,SimilarityComparisonsFor30Targets,CrossClusterSearchComparisons,Notes,GlobalSimilarityPreprocessingComparisons
+Global user-based CF,4.099959300016053,0.0,0.6355323000461794,4.7354916000622325,181170,0,"All 6,039 eligible users compared with each of the 30 target users.",
+Strict cluster user-based CF (K=15),0.8929133000201546,0.0,0.2876386000425555,1.18055190006271,15056,0,Similarities are computed only against users in the target user's cluster.,
+"Boundary-relaxed CF (K=15, cached top-10)",0.0,0.09951439994620159,0.289266400039196,0.3887807999853976,15056,300,Incremental online stage scans 300 cached global top-10 entries and adds 150 external neighbors. The global similarity preprocessing (4.1000s; 181170 target-neighbor comparisons) is required offline to create the cache.,181170.0

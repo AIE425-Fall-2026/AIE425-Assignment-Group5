@@ -1,0 +1,25 @@
+SECTION 1 - DIAGNOSTIC CONCLUSION
+Dataset characteristics most likely to affect the Section 2 and Section 3 experiments. All numbers are computed from the saved Section 1 results; statements about future effects are expectations to be tested, not results.
+
+1. HIGH SPARSITY AND VERY SMALL OVERLAPS
+The full cleaned dataset has 6040 users, 3706 items and 1000209 ratings (density 4.47%, sparsity 95.53%). The experiments learn from the training split only: 640134 ratings, density 2.86%, sparsity 97.14%. Between a target user and a candidate neighbour the mean overlap is 10.34 co-rated items (median 6); 6.83% of pairs share no item at all, so their similarity is undefined. Expectation: many requested predictions will have few usable neighbours, so coverage must always be reported next to MAE and RMSE.
+
+2. RAW COSINE IS SATURATED AND MISLEADING AT LOW OVERLAP
+The mean raw cosine is 0.959 and 92.5% of the defined pairs have raw cosine >= 0.9, because all ratings are positive. All 18407 pairs with a single co-rated item have cosine exactly 1.0, and for 30 of 30 target users the highest-cosine neighbour has at most 3 co-rated items. Expectation: raw-cosine neighbourhoods will be dominated by users with almost no shared evidence, so mean-centered similarities and significance weighting must be tested against it.
+
+3. USER RATING BIAS
+The rating distribution is skewed towards high values: rating 4 is the most frequent (34.89%), 57.48% of ratings are 4 or 5 and the global mean is 3.58. Users differ systematically in level: 6.26% are Strict (mean average 2.71), 69.47% Moderate and 24.27% Generous (mean average 4.23); user averages range from 1.03 to 5.00. Expectation: methods that remove the user mean (mean-centered cosine, Pearson, adjusted cosine) are the natural candidates, and a clustering based only on average rating would group users by rating level, not by taste.
+
+4. UNEVEN ACTIVITY (LONG TAIL)
+User activity ranges from 7 to 1495 training ratings (median 61); the top 10% most active users provide 38.07% of all training ratings. The top 10% most rated items receive 44.44% of the ratings, while 579 items (15.6%) have fewer than 10 training ratings. More active users also tend to give slightly lower averages (Spearman -0.210, a weak relationship). Expectation: item-based and popular-item results will differ from those for rarely rated items, and activity (log-scaled) is a meaningful clustering feature.
+
+5. WHICH SIGNIFICANCE-WEIGHTING THRESHOLDS ARE MEANINGFUL
+Share of target-candidate pairs with at least beta co-rated items (full weight under significance weighting), and the number of such candidate neighbours per target user:
+  beta = 5: 56.53% of pairs; 3414 neighbours per target on average (minimum 1532, maximum 5680); 0 of 30 targets have fewer than 10 such neighbours (0 of them in the Low-activity tier).
+  beta = 10: 33.25% of pairs; 2008 neighbours per target on average (minimum 251, maximum 4566); 0 of 30 targets have fewer than 10 such neighbours (0 of them in the Low-activity tier).
+  beta = 20: 14.76% of pairs; 891 neighbours per target on average (minimum 0, maximum 3037); 4 of 30 targets have fewer than 10 such neighbours (4 of them in the Low-activity tier).
+  beta = 40: 4.08% of pairs; 246 neighbours per target on average (minimum 0, maximum 1603); 12 of 30 targets have fewer than 10 such neighbours (10 of them in the Low-activity tier).
+All four values lie inside the observed overlap range (maximum overlap 266), so none is excluded a priori. A larger beta is expected to trade coverage for reliability: at beta = 40, 12 of 30 targets have fewer than 10 full-weight candidates. Neighbours with smaller overlap are down-weighted, not removed, so the actual effect on accuracy and coverage must be measured in Section 2.
+
+CONCLUSION
+The dataset is sparse, positively skewed, biased by user rating level and strongly unequal in activity. The main risk for neighbourhood methods is that the most similar-looking neighbours are those with the least evidence. Sections 2 and 3 must therefore be judged on MAE and RMSE together with coverage, with a consistent set of evaluated test pairs, and any claimed improvement must be supported by the measured results of those sections.
